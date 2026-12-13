@@ -1,4 +1,19 @@
-# ☀️ Solar Panel Power Monitoring and Health Evaluation System
+# ☀️ Solar Panel Power Monitoring & Health Evaluation System
+
+![MCU](https://img.shields.io/badge/MCU-ESP32-1f2328?style=flat-square&logo=espressif)
+![Sensor](https://img.shields.io/badge/sensor-ACS712%20Hall--effect-0b1f17?style=flat-square)
+![Cloud](https://img.shields.io/badge/cloud-Firebase-c8a24a?style=flat-square&logo=firebase&logoColor=white)
+![Web](https://img.shields.io/badge/dashboard-HTML%20·%20CSS%20·%20JS-1f2328?style=flat-square&logo=javascript)
+
+```mermaid
+flowchart LR
+    PV["Solar panel"] --> DIV["Resistor divider<br/>(voltage)"] --> ADC["ESP32 ADC"]
+    PV --> ACS["ACS712<br/>(current)"] --> ADC
+    ADC --> ESP["ESP32<br/>filter · calibrate · P = V·I"]
+    ESP --> LCD["16×2 LCD (I²C)"]
+    ESP -- "Wi-Fi · HTTPS · NTP timestamps" --> FB["Firebase<br/>Realtime DB"]
+    FB --> WEB["CRT-style web dashboard<br/>live · health · analytics"]
+```
 
 An IoT-based solar panel monitoring system designed to measure, monitor, and evaluate solar energy generation in real time. Built using the **ESP32 microcontroller**, the system collects solar panel performance data, processes electrical parameters, and uploads them to **Google Firebase Realtime Database** for remote monitoring and historical analysis.
 
@@ -45,6 +60,21 @@ The project integrates embedded hardware with a custom web-based dashboard featu
 5. Voltage, current and power values are displayed on the local LCD.
 6. The ESP32 transmits timestamped data to Firebase through Wi-Fi.
 7. The web dashboard retrieves the cloud data and displays real-time readings and historical analytics.
+
+## 🗂️ Dashboard pages
+
+| Page | Files | Shows |
+|---|---|---|
+| Real-time power | `index.html` · `script-realtime.js` | Live voltage, current, power |
+| Panel health | `panel-health.html` · `script-health.js` | Health evaluation and status |
+| Analytics | `analytics.html` · `script-analytics.js` | Historical trend charts |
+| System status | `system-status.html` · `script-status.js` | Device and connection status |
+
+The dashboard is a static site deployed with **Firebase Hosting** (`firebase.json`):
+
+```bash
+firebase deploy --only hosting
+```
 
 ## 🎯 Project Objectives
 
