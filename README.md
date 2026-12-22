@@ -15,6 +15,11 @@ flowchart LR
     FB --> WEB["CRT-style web dashboard<br/>live · health · analytics"]
 ```
 
+<p align="center">
+  <img src="docs/solar-monitor.jpg" alt="Solar monitor prototype with the panel on top and a 16x2 LCD in the base" height="420"/>
+  <img src="docs/dashboard.jpg" alt="Web dashboard showing voltage, current and power" height="420"/>
+</p>
+
 An IoT-based solar panel monitoring system designed to measure, monitor, and evaluate solar energy generation in real time. Built using the **ESP32 microcontroller**, the system collects solar panel performance data, processes electrical parameters, and uploads them to **Google Firebase Realtime Database** for remote monitoring and historical analysis.
 
 The project integrates embedded hardware with a custom web-based dashboard featuring a retro CRT terminal-inspired interface, providing users with real-time insights into solar panel performance and health.
